@@ -18,13 +18,26 @@ class HandPoseConverterTest {
         assertEquals(0, y.y, 1e-12);
         assertEquals(-1, y.z, 1e-12);
     }
+    @Test void leftHandMirrorsArmPivotAndItemLayerXOffset() {
+        var s = new HandPoseConverter.Stand(.8, -.92, .8, 0, Math.PI, 0, 0, HandPoseConverter.Hand.LEFT);
+        var d = HandPoseConverter.toDisplay(s);
+        assertEquals(1.175, d.x(), 1e-12);
+        assertEquals(1.081, d.y(), 1e-12);
+        assertEquals(.675, d.z(), 1e-12);
+        var back = HandPoseConverter.toDisplay(HandPoseConverter.toStand(d, 0, HandPoseConverter.Hand.LEFT));
+        assertEquals(d.x(), back.x(), 1e-9);
+        assertEquals(d.y(), back.y(), 1e-9);
+        assertEquals(d.z(), back.z(), 1e-9);
+        assertEquals("THIRD_PERSON_LEFT_HAND", s.hand().displayContext());
+    }
     @Test void roundTripsRigidPoses() {
         Random random = new Random(42);
         for (int i = 0; i < 2000; i++) {
+            var hand = i % 2 == 0 ? HandPoseConverter.Hand.RIGHT : HandPoseConverter.Hand.LEFT;
             var s = new HandPoseConverter.Stand(random.nextDouble()*100, random.nextDouble()*100, random.nextDouble()*100,
-                    random.nextDouble()*6-3, random.nextDouble()*6-3, random.nextDouble()*3-1.5, random.nextDouble()*6-3);
+                    random.nextDouble()*6-3, random.nextDouble()*6-3, random.nextDouble()*3-1.5, random.nextDouble()*6-3, hand);
             var display = HandPoseConverter.toDisplay(s);
-            var restored = HandPoseConverter.toDisplay(HandPoseConverter.toStand(display, s.yaw()));
+            var restored = HandPoseConverter.toDisplay(HandPoseConverter.toStand(display, s.yaw(), s.hand()));
             assertEquals(display.x(), restored.x(), 1e-9);
             assertEquals(display.y(), restored.y(), 1e-9);
             assertEquals(display.z(), restored.z(), 1e-9);
