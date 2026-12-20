@@ -1,6 +1,6 @@
-# Armor stand / ItemDisplay transforms
+<p align="center"><img src="docs/assets/verification-hero.svg" alt="Animated paired 3D verification views of an armor stand pose and its ItemDisplay transform" width="100%"/></p>
 
-Bidirectional conversion of a **settled, normal-size armor stand's right- or left-hand item pose** and a rigid Minecraft Java 26.3 ItemDisplay pose. Includes a small Java library and a static [converter](https://thelabcorner.github.io/armor-stand-display-transforms/).
+<p align="center"><strong>Armor Stand ↔ ItemDisplay</strong><br/>Bidirectional pose conversion, verified in 3D.</p>
 
 ## Status
 
