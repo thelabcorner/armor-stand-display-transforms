@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/verification-hero.svg" alt="Animated paired 3D verification views of an armor stand pose and its ItemDisplay transform" width="100%"/></p>
+<p align="center"><img src="docs/assets/verification-hero.svg" alt="Animated shared-camera views of stand yaw, forward-back arm swing, and the matching ItemDisplay transform" width="100%"/></p>
 
 <p align="center"><strong>Armor Stand ↔ ItemDisplay</strong><br/>Bidirectional pose conversion, verified in 3D.</p>
 
