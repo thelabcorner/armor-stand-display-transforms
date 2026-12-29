@@ -2,6 +2,8 @@
 
 <p align="center"><strong>Armor Stand ↔ ItemDisplay</strong><br/>Bidirectional pose conversion, verified in 3D.</p>
 
+<p align="center"><a href="https://thelabcorner.github.io/armor-stand-display-transforms/">Demo</a></p>
+
 ## Status
 
 The transform is derived from the 26.3 client renderer and checked with a hand-calculated fixture and randomized round trips. It has **not yet been visually compared in game**. The client uses different living/non-living item model resolution for the two entities, so some item components or resource packs may render differently even when the pose matches.
